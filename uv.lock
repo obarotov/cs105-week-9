@@ -23,7 +23,7 @@ wheels = [
 [[package]]
 name = "cs105-week-9"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "flask" },
 ]
