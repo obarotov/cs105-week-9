@@ -3,11 +3,7 @@ name = "cs105-week-9"
 version = "0.1.0"
 description = "Personal website built with Flask."
 readme = "README.md"
-authors = [
-    { name = "Otabek", email = "otabekbarotov15@gmail.com" }
-]
 requires-python = ">=3.13"
 dependencies = [
     "flask>=3.1.3",
 ]
-
