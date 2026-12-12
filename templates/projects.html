@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% from "macros.html" import project_cards %}
+
+{% block title %}Projects · {{ super() }}{% endblock %}
+
+{% block content %}
+<h1>Projects</h1>
+<p class="lead">Things I've built, mostly with Python.</p>
+
+{{ project_cards(projects) }}
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+
+{% block title %}Contact · {{ super() }}{% endblock %}
+
+{% block content %}
+<h1>Contact</h1>
+<p class="lead">The best way to reach me is on GitHub or LinkedIn.</p>
+
+<ul class="cards cards-grid">
+  {% for link in social_links %}
+    <li>
+      <a class="card contact-card" href="{{ link.url }}">
+        <span class="contact-icon">{% include "icons/" ~ link.icon ~ ".svg" %}</span>
+        <span class="contact-text">
+          <strong>{{ link.name }}</strong>
+          <span>{{ link.description }}</span>
+        </span>
+        <span class="card-arrow">{% include "icons/arrow-up-right.svg" %}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+{% endblock %}

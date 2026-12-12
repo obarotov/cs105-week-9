@@ -1,0 +1,35 @@
+{% extends "layout.html" %}
+{% from "macros.html" import university_link %}
+
+{% block title %}About · {{ super() }}{% endblock %}
+
+{% block content %}
+<h1>About</h1>
+<p class="lead">{{ profile.role }} at {{ university_link(profile.university) }}</p>
+
+<div class="prose">
+  <p>
+    I'm Otabek. I study computer science at {{ profile.university.short_name }}, where most
+    of my coursework is in C and Python. Outside of class I build my own projects in Python,
+    from command-line tools to Telegram bots and web applications like this one.
+  </p>
+  <p>
+    I learn best by building things, so I usually have a side project going alongside my
+    classes. Away from the computer, I'm usually reading.
+  </p>
+</div>
+
+<h2>Overview</h2>
+<dl class="details">
+  <dt>Education</dt>
+  <dd>Computer Science, {{ university_link(profile.university) }}</dd>
+  <dt>Languages</dt>
+  <dd>Python, C, JavaScript</dd>
+  <dt>Web</dt>
+  <dd>Flask, HTML, CSS</dd>
+  <dt>Tools</dt>
+  <dd>Git, GitHub, uv</dd>
+  <dt>Interests</dt>
+  <dd>Reading, side projects</dd>
+</dl>
+{% endblock %}

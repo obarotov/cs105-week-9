@@ -1,0 +1,26 @@
+{% extends "layout.html" %}
+{% from "macros.html" import project_cards, university_link %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ profile.name }}</h1>
+  <p class="lead">{{ profile.role }} at {{ university_link(profile.university) }}</p>
+  <p class="intro">
+    I write Python, build small web applications with Flask, and work on side projects
+    to learn by doing. When I'm away from the keyboard, I'm usually reading.
+  </p>
+  <div class="social">
+    {% for link in social_links %}
+      <a href="{{ link.url }}" aria-label="{{ link.name }}" title="{{ link.name }}">{% include "icons/" ~ link.icon ~ ".svg" %}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <div class="section-header">
+    <h2>Projects</h2>
+    {% if has_more %}<a class="text-link" href="{{ url_for('projects') }}">View all</a>{% endif %}
+  </div>
+  {{ project_cards(projects) }}
+</section>
+{% endblock %}

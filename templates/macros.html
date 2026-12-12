@@ -1,0 +1,23 @@
+{% macro university_link(university) -%}
+<a class="text-link" href="{{ university.url }}">{{ university.name }}</a>
+{%- endmacro %}
+
+{% macro project_cards(projects) %}
+<ul class="cards">
+  {% for project in projects %}
+    <li>
+      <a class="card" href="{{ project.url }}">
+        <div class="card-header">
+          <h3>{{ project.name }}</h3>
+          <span class="card-arrow">{% include "icons/arrow-up-right.svg" %}</span>
+        </div>
+        <p>{{ project.description }}</p>
+        <div class="card-meta">
+          <span class="language"><span class="language-dot"></span>{{ project.language }}</span>
+          {% if project.status %}<span class="badge">{{ project.status }}</span>{% endif %}
+        </div>
+      </a>
+    </li>
+  {% endfor %}
+</ul>
+{% endmacro %}
